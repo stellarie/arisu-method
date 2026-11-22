@@ -8,15 +8,29 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="tools.html">Tools</a><a href="faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">

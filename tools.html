@@ -8,15 +8,29 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,31 +46,73 @@
     <p class="topbar__extra"><a href="tools.html">Tools</a><a href="faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
   <header class="hero">
     <h1>Tools <span class="heart" aria-hidden="true">♡</span></h1>
-    <p class="hero__lead">Every tool on the road, sorted by what it does. Each stage page repeats the ones it needs, so you never have to come back here. You will anyway~</p>
+    <p class="hero__lead">This page lists every tool on the road, sorted by what it does. Each stage page repeats the ones it needs, so you never have to come back here. You will anyway~</p>
     <p class="note">Rule one: a tool helps you read. It does not read for you. If you spend more time on setup than on the cat, close this page and go back to the cat ♡</p>
   </header>
 
   <section class="journal">
     <h2 class="tape">Popup dictionaries</h2>
-    <p>You point at a word, and the meaning appears. This is the tool that makes stage 2 possible. Set it up once, and then forget it exists.</p>
+    <p>You hover over a word, and the meaning appears. A popup dictionary makes stage 2 possible. Set it up once with the steps below. Then forget it exists.</p>
     <dl class="tools">
       <dt><a href="https://yomitan.wiki/">Yomitan</a> <span class="tag">stage 2 onward</span></dt>
-      <dd>A browser extension. Hover a word on any web page, and press Shift. It shows the reading and the meaning. It needs dictionary files, which you import once.</dd>
+      <dd>Yomitan is a browser extension. Hover over a word on any web page. Hold Shift. It shows the reading and the meaning. It needs dictionary files, which you import once.</dd>
       <dt><a href="https://jitendex.org/">Jitendex</a> <span class="tag">first dictionary</span></dt>
-      <dd>A free Japanese-to-English dictionary for Yomitan, built on JMdict with better formatting. Start with this one.</dd>
+      <dd>Jitendex is a free Japanese-to-English dictionary for Yomitan. It builds on JMdict and has better formatting. Start with this one.</dd>
       <dt><a href="https://github.com/yomidevs/jmdict-yomitan">JMdict, JMnedict, and KANJIDIC for Yomitan</a> <span class="tag">add-ons</span></dt>
-      <dd>Fresh builds of the open dictionaries. JMnedict reads names. KANJIDIC explains single kanji. Add them after Jitendex.</dd>
-      <dt><a href="https://github.com/MarvNC/yomitan-dictionaries">More Yomitan dictionaries</a> <span class="tag">stage 3 onward</span></dt>
-      <dd>A list of extra dictionaries, with monolingual ones. When English definitions start to feel thin, add a Japanese-to-Japanese dictionary from here.</dd>
+      <dd>This project publishes fresh builds of the open dictionaries. JMnedict covers names. KANJIDIC explains single kanji. Add them after Jitendex.</dd>
+      <dt><a href="https://github.com/MarvNC/yomitan-dictionaries">More Yomitan dictionaries</a> <span class="tag">stage 2 onward</span></dt>
+      <dd>This page lists extra dictionaries, including monolingual ones. When English definitions start to feel thin, add a Japanese-to-Japanese dictionary from it.</dd>
       <dt><a href="https://github.com/stellarie/chibipop">chibipop</a> <span class="tag">games and apps</span></dt>
-      <dd>A popup dictionary for text that is not in a browser. It reads the screen with OCR and shows definitions when you point at a word. It uses the same Yomitan dictionary files, and it can send words to Anki. Windows and Linux.</dd>
+      <dd>chibipop is a popup dictionary for text outside a browser. It reads the text near your pointer with OCR and shows the definition when you hover over a word. It uses Yomitan dictionary files, and it can send words to Anki. It runs on Windows 10 or 11. The latest release ships a Windows build only, so check the Releases page for anything else.</dd>
     </dl>
     <p class="tease">Yes, I wrote chibipop. No, that is not why it is here. Mostly~ (￣▽￣)</p>
+  </section>
+
+  <section class="journal journal--pink" id="set-it-up">
+    <h2 class="tape">Set it up once</h2>
+    <p>These steps take you from nothing to a popup that adds a card. Do them one time. Each part links to the official guide for the rest.</p>
+    <h3>1. Install Yomitan</h3>
+    <ol>
+      <li>Open the store page for your browser: <a href="https://chrome.google.com/webstore/detail/yomitan/likgccmbimhjbgkjambclfkhldnlhbnn">Chrome</a>, <a href="https://addons.mozilla.org/en-US/firefox/addon/yomitan/">Firefox</a>, or <a href="https://microsoftedge.microsoft.com/addons/detail/yomitan/idelnfbbmikgfiejhgmddlbkfgiifnnn">Edge</a>.</li>
+      <li>Add the extension to your browser.</li>
+      <li>Read the welcome page that opens. If it does not open, click the Yomitan button in the browser bar. Then choose Settings from the Quick Actions menu.</li>
+    </ol>
+    <p>The <a href="https://yomitan.wiki/getting-started/">official getting-started guide</a> covers the rest.</p>
+    <h3>2. Import the Jitendex dictionary</h3>
+    <ol>
+      <li>Open the <a href="https://jitendex.org/pages/downloads.html">Jitendex downloads page</a>.</li>
+      <li>Click the link labeled Jitendex for Yomitan. The file is <code>jitendex-yomitan.zip</code>. Do not unzip it.</li>
+      <li>In the Yomitan settings, click Configure installed and enabled dictionaries. Then click Import to import <code>jitendex-yomitan.zip</code>.</li>
+      <li>Hover over a word on a Japanese web page. Hold Shift. A popup shows the meaning.</li>
+    </ol>
+    <p>The <a href="https://yomitan.wiki/dictionaries/">official dictionaries guide</a> covers the rest.</p>
+    <h3>3. Install Anki and AnkiConnect</h3>
+    <ol>
+      <li>Download Anki for your system from <a href="https://apps.ankiweb.net/">apps.ankiweb.net</a>. Install it. The <a href="https://docs.ankiweb.net/">Anki manual</a> has the steps for each system.</li>
+      <li>In Anki, choose Tools, then Add-ons, then Get Add-ons.</li>
+      <li>Enter the code <code>2055492159</code> in the Code box. Click OK. This code installs <a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a>.</li>
+      <li>Restart Anki when it asks. Keep Anki open whenever you add a card.</li>
+      <li>In the Yomitan settings, scroll to Anki Options and tick Enable Anki integration.</li>
+      <li>Open the Terms tab. Choose the Anki deck and model for new cards.</li>
+      <li>Fill the fields of the model with markers such as <code>{expression}</code>, <code>{reading}</code>, and <code>{glossary}</code>. Put <code>{expression}</code> in the first field.</li>
+    </ol>
+    <p>The <a href="https://yomitan.wiki/anki/">official Yomitan Anki guide</a> covers the rest.</p>
+    <h3>4. Add chibipop for text outside the browser</h3>
+    <p>chibipop works on games, videos, and images, where you cannot select text. The latest release ships a Windows build only, so these steps are for Windows 10 or 11.</p>
+    <ol>
+      <li>Download the Windows zip from the <a href="https://github.com/stellarie/chibipop/releases">Releases page</a>. Extract it.</li>
+      <li>Add the Jitendex zip as a dictionary in the chibipop settings window. Do not unzip it. chibipop includes no dictionary.</li>
+      <li>Start the lookup. It starts when the dictionary build ends.</li>
+      <li>Hover over Japanese text on the screen. A popup shows the meaning.</li>
+    </ol>
+    <p>The <a href="https://github.com/stellarie/chibipop">chibipop README</a> covers the rest, including the keys and the Anki connection.</p>
+    <p class="tease">Four steps, and you still have not opened the cat? I see you~ (๑˃ᴗ˂)ﻭ</p>
   </section>
 
   <section class="journal journal--blue">
@@ -64,15 +120,15 @@
     <p>Use these when the popup is not enough, or when you want a second opinion.</p>
     <dl class="tools">
       <dt><a href="https://jisho.org/">Jisho</a> <span class="tag">stage 1 onward</span></dt>
-      <dd>Japanese to English. Search by kanji, kana, romaji, or English. It also breaks a whole sentence into words.</dd>
-      <dt><a href="https://kotobank.jp/">Kotobank</a> <span class="tag">stage 3 onward</span></dt>
-      <dd>Several Japanese dictionaries and encyclopedias in one search. All in Japanese. The best place to learn what a word means to Japanese people.</dd>
-      <dt><a href="https://www.weblio.jp/">Weblio</a> <span class="tag">stage 3 onward</span></dt>
-      <dd>Japanese to Japanese, with a thesaurus and a classical Japanese dictionary. Useful again in stage 7.</dd>
+      <dd>Jisho is a Japanese-to-English dictionary. Search by kanji, kana, romaji, or English. It also breaks a whole sentence into words.</dd>
+      <dt><a href="https://kotobank.jp/">Kotobank</a> <span class="tag">stage 2 onward</span></dt>
+      <dd>Kotobank searches several Japanese dictionaries and encyclopedias at once. Everything is in Japanese. It is the best place to learn what a word means to Japanese people.</dd>
+      <dt><a href="https://www.weblio.jp/">Weblio</a> <span class="tag">stage 2 onward</span></dt>
+      <dd>Weblio is a Japanese-to-Japanese dictionary with a thesaurus and a classical Japanese dictionary. It is useful again in stage 7.</dd>
       <dt><a href="https://dictionary.goo.ne.jp/">goo辞書</a> <span class="tag">stage 3 onward</span></dt>
-      <dd>Japanese to Japanese, clean and fast. It also lists four-character idioms and set phrases.</dd>
+      <dd>goo辞書 is a clean, fast Japanese-to-Japanese dictionary. It also lists four-character idioms and set phrases.</dd>
       <dt><a href="https://yoji.jitenon.jp/">yoji.jitenon.jp</a> <span class="tag tag--pink">stage 4</span></dt>
-      <dd>A dictionary of four-character idioms. Each entry gives the reading, the meaning, the origin, and similar idioms. Dive in and get lost.</dd>
+      <dd>yoji.jitenon.jp is a dictionary of four-character idioms. Each entry gives the reading, the meaning, the origin, and similar idioms. Dive in and get lost.</dd>
     </dl>
   </section>
 
@@ -81,9 +137,9 @@
     <p>Flashcards are optional on this road. The texts repeat the words for you. Use cards where the texts do not repeat enough: idioms, <span class="jp" lang="ja">漢文</span> characters, and tones.</p>
     <dl class="tools">
       <dt><a href="https://apps.ankiweb.net/">Anki</a> <span class="tag">optional</span></dt>
-      <dd>Spaced-repetition flashcards. Free on desktop and Android. Keep each card small: one idiom, one reading, one meaning.</dd>
+      <dd>Anki makes spaced-repetition cards. It is free on desktop. On Android, use AnkiDroid, a separate free app. On iOS, the app is AnkiMobile, and it costs money. Keep each card small: one idiom, one reading, one meaning.</dd>
       <dt><a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a> <span class="tag">optional</span></dt>
-      <dd>An Anki add-on. Yomitan and chibipop use it to make a card from the word under your cursor, in one click.</dd>
+      <dd>AnkiConnect is an Anki add-on. Yomitan and chibipop use it to make a card from the word under your cursor, in one click.</dd>
     </dl>
     <p class="tease">A thousand grammar cards and zero pages of the cat? I can see your deck from here~</p>
   </section>
@@ -93,15 +149,15 @@
     <p>Everything on the road is free to read, except one light novel and one game.</p>
     <dl class="tools">
       <dt><a href="https://guidetojapanese.org/learn/grammar">Tae Kim's Guide to Learning Japanese</a> <span class="tag tag--pink">stage 1</span></dt>
-      <dd>The grammar guide. Read it until you understand <span class="jp" lang="ja">から</span> and <span class="jp" lang="ja">けど</span>. Then stop.</dd>
+      <dd>This is the grammar guide. Read it until you understand <span class="jp" lang="ja">から</span> and <span class="jp" lang="ja">けど</span>. Then stop.</dd>
       <dt><a href="https://imabi.org/">Imabi</a> <span class="tag">stage 1 and later</span></dt>
-      <dd>A very large grammar reference, from beginner to classical Japanese. Do not read it in order. Look things up in it when a real sentence confuses you.</dd>
-      <dt><a href="https://www.aozora.gr.jp/">Aozora Bunko</a> <span class="tag">stages 2 and 7</span></dt>
-      <dd>A free library of Japanese books whose copyright has ended. The cat is here. Most of stage 7 is here too.</dd>
-      <dt><a href="https://ja.wikipedia.org/">Japanese Wikipedia</a> <span class="tag">stages 5 to 7</span></dt>
-      <dd>More than a million articles. Also the easiest way to find the full text and the background of a classical work.</dd>
+      <dd>Imabi is a huge grammar reference, from beginner to classical Japanese. Do not read it in order. Look things up in it when a real sentence confuses you.</dd>
+      <dt><a href="https://www.aozora.gr.jp/">Aozora Bunko</a> <span class="tag">stages 2, 5, and 7</span></dt>
+      <dd>Aozora Bunko is a free library of Japanese books whose copyright has ended. The cat is here, and so are <span class="jp" lang="ja">魏志倭人伝</span> and <span class="jp" lang="ja">方丈記</span>.</dd>
+      <dt><a href="https://ja.wikipedia.org/">Japanese Wikipedia</a> <span class="tag">stage 4 onward</span></dt>
+      <dd>Japanese Wikipedia has more than a million articles. It is also the easiest way to find the full text and the background of a classical work.</dd>
       <dt><a href="https://docs.miko.org/">巫研 Docs Wiki (miko.org)</a> <span class="tag tag--pink">stage 7</span></dt>
-      <dd>A wiki of out-of-copyright texts on folklore and literature, with authors such as <span class="jp" lang="ja">折口信夫</span> and <span class="jp" lang="ja">中山太郎</span>. Old, dense, and strange in the best way.</dd>
+      <dd>This wiki holds out-of-copyright texts on folklore and literature, with authors such as <span class="jp" lang="ja">折口信夫</span> and <span class="jp" lang="ja">中山太郎</span>. The texts are old, dense, and strange in the best way.</dd>
     </dl>
   </section>
 
@@ -110,9 +166,9 @@
     <p>Stage 3 needs people. These are the two easiest places to find Japanese speakers who will talk to a stranger.</p>
     <dl class="tools">
       <dt><a href="https://hello.vrchat.com/">VRChat</a> <span class="tag tag--pink">stage 3</span></dt>
-      <dd>Free, and it works without a headset. Search for worlds with <span class="jp" lang="ja">日本</span> or <span class="jp" lang="ja">初心者</span> in the name, and join at Japan evening time. People talk to you because you are there.</dd>
+      <dd>VRChat is free, and it works without a headset. Search for worlds with <span class="jp" lang="ja">日本</span> or <span class="jp" lang="ja">初心者</span> in the name. Join at Japan evening time. People talk to you because you are there.</dd>
       <dt><a href="https://discord.com/">Discord</a> <span class="tag tag--pink">stage 3</span></dt>
-      <dd>Text and voice servers. Look for Japanese-English exchange servers, or Japanese servers about a hobby that you have. Write first. Voice later.</dd>
+      <dd>Discord has text and voice servers. Look for Japanese-English exchange servers, or Japanese servers about a hobby that you have. Write first, and add voice later.</dd>
     </dl>
     <p class="tease">Scared of voice chat? Good. Type something, then. Anything. Go~ ♡</p>
   </section>

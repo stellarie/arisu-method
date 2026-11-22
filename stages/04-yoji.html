@@ -8,15 +8,29 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="../index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="../tools.html">Tools</a><a href="../faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
@@ -57,14 +72,14 @@
     </svg>
   </header>
 
-  <p class="idea">Each four-character idiom packs four kanji, their readings, and a whole idea into one small unit. Learn at least 200 to 300 of them by heart.</p>
+  <p class="idea">Each four-character idiom packs four kanji, their readings, and a whole idea into one small unit. Learn them by heart until you can infer the meaning of an unknown idiom from its kanji. That usually takes about 200 to 300 idioms.</p>
 
   <section class="journal">
     <h2 class="tape">Why it works</h2>
     <ul class="why">
       <li>
         <h3>High density</h3>
-        <p>One idiom teaches four kanji at once. <span class="jp" lang="ja">一石二鳥</span> gives you one, stone, two, and bird, plus a meaning that you can use. That is a lot of Japanese for one small unit.</p>
+        <p>One idiom teaches four kanji at once. <span class="jp" lang="ja">一石二鳥</span> gives you one, stone, two, and bird, plus a meaning that you can use. One small unit holds a lot of Japanese.</p>
       </li>
       <li>
         <h3>Readings come for free</h3>
@@ -72,15 +87,15 @@
       </li>
       <li>
         <h3>A bridge to classical Chinese</h3>
-        <p>Many idioms come from old Chinese texts, and Japan made others too. The Chinese ones are classical Chinese in miniature. Stage 5 and stage 8 build on exactly this.</p>
+        <p>Many idioms come from old Chinese texts, and Japan made others too. The Chinese ones are classical Chinese in miniature. Stage 5 and stage 8 build on this.</p>
       </li>
     </ul>
   </section>
 
   <section class="journal journal--blue">
     <h2 class="tape">What it feels like</h2>
-    <p>The dictionary dive feels like a game. You open one idiom, it links to another, and an hour is gone.</p>
-    <p>Memorizing the meaning feels hard. The four kanji are easy to see and easy to forget. Say each idiom out loud, and use it in a sentence of your own.</p>
+    <p>The dictionary dive feels like a game. You open one idiom, and it links to another. An hour is gone.</p>
+    <p>Memorizing the meaning feels hard. The four kanji are easy to see and easy to forget. Say each idiom out loud. Use it in a sentence of your own.</p>
     <p class="tease"><span class="jp" lang="ja">一期一会</span>: one time, one meeting. Treat each idiom like that, and do not waste it~</p>
   </section>
 
@@ -90,9 +105,9 @@
       <li>You see four kanji in a row and you try to read them as one idiom.</li>
       <li>You guess the meaning of a new idiom from its kanji.</li>
       <li>Kanji that you never studied start to look familiar.</li>
-      <li>You count past 200, and you still want more.</li>
+      <li>You lose count somewhere in the hundreds, and you still want more.</li>
     </ul>
-    <p class="tease">Past 200 already? Fine. You are a little impressive~ (*ﾉωﾉ)</p>
+    <p class="tease">Lost count already? Fine. You are a little impressive~ (*ﾉωﾉ)</p>
   </section>
 
   <section class="journal journal--pink">
@@ -100,37 +115,37 @@
     <ul class="crossed">
       <li>Do not only collect idioms. Learn each meaning by heart.</li>
       <li>Do not skip the reading. An idiom that you cannot say is half learned.</li>
-      <li>Do not stop at 50 because they "feel enough". The target is at least 200 to 300.</li>
+      <li>Do not stop at 50 because they "feel enough". Keep going until you can infer a new idiom from its kanji. That usually takes about 200 to 300.</li>
     </ul>
-    <p class="tease">Fifty? Cute. Come back at 200~</p>
+    <p class="tease">Fifty? Cute. Come back when you can guess a new one from its kanji~</p>
   </section>
 
   <section class="journal">
-    <h2 class="tape">What a <span class="jp" lang="ja">四字熟語</span> really is</h2>
-    <p>There is an old classroom joke. A teacher writes <span class="jp" lang="ja">（　）肉（　）食</span> on the board and asks the class to complete the idiom. The answer is <span class="jp" lang="ja">弱肉強食</span>, the strong eat the weak. One student writes <span class="jp" lang="ja">焼肉定食</span>, the grilled meat set meal. Four kanji, correct grammar, and a real word. Still wrong.</p>
-    <p>That joke tells you what a <span class="jp" lang="ja">四字熟語</span> is. It is not any four kanji in a row. It is four kanji that carry a story, a picture, or a judgment that everyone agrees on. <span class="jp" lang="ja">弱肉強食</span> is a law of nature in four strokes. <span class="jp" lang="ja">焼肉定食</span> is lunch.</p>
+    <h2 class="tape">What a <span class="jp" lang="ja">四字熟語</span> is</h2>
+    <p>An old classroom joke goes like this. A teacher writes <span class="jp" lang="ja">（　）肉（　）食</span> on the board and asks the class to complete the idiom. The answer is <span class="jp" lang="ja">弱肉強食</span>, the strong eat the weak. One student writes <span class="jp" lang="ja">焼肉定食</span>, the grilled meat set meal. That answer has four kanji, correct grammar, and a real word. It is still wrong.</p>
+    <p>That joke tells you what a <span class="jp" lang="ja">四字熟語</span> is. It is not any four kanji in a row. It is four kanji that carry a story, a picture, or a judgment that everyone agrees on. <span class="jp" lang="ja">弱肉強食</span> is a law of nature in four characters. <span class="jp" lang="ja">焼肉定食</span> is lunch.</p>
     <h3>Where they come from</h3>
     <p>Dictionaries sort them into a few families. Some come from Chinese classics, so each one is a tiny classical Chinese sentence: <span class="jp" lang="ja">温故知新</span> is a line from the Analects, folded flat. Some are Buddhist terms. Some were made in Japan. Some describe modern life. When you learn one, you learn which family it belongs to, and the family tells you how to read it.</p>
     <h3>How to read one</h3>
     <ul class="hearts">
       <li>Split it in two. Most <span class="jp" lang="ja">四字熟語</span> are two pairs: <span class="jp" lang="ja">一石</span> + <span class="jp" lang="ja">二鳥</span>, <span class="jp" lang="ja">弱肉</span> + <span class="jp" lang="ja">強食</span>.</li>
-      <li>Ask what the two pairs do to each other. Cause and effect, contrast, or a list of two things.</li>
-      <li>Find the picture. <span class="jp" lang="ja">画竜点睛</span> is a painter who adds the last dot to the eye of a dragon. The picture stays when the definition fades.</li>
+      <li>Ask what the two pairs do to each other. The answer is cause and effect, contrast, or a list of two things.</li>
+      <li>Find the picture. <span class="jp" lang="ja">画竜点睛</span> shows a painter who adds the last dot to the eye of a dragon. The picture stays when the definition fades.</li>
     </ul>
     <h3>Why they matter on this road</h3>
-    <p><span class="jp" lang="ja">四字熟語</span> are the smallest unit of classical Chinese that modern Japanese still uses every day. They teach you how classical Chinese packs meaning, before stage 5 asks you to read a whole sutra of it. And in stage 8, many of them exist in Chinese with the same characters. You are learning two languages at once, and only paying for one.</p>
+    <p><span class="jp" lang="ja">四字熟語</span> are the smallest unit of classical Chinese that modern Japanese still uses every day. They teach you how classical Chinese packs meaning, before stage 5 asks you to read a whole sutra of it. And in stage 8, many of them exist in Chinese with the same characters. You learn two languages at once, and you pay for one.</p>
     <p class="tease"><span class="jp" lang="ja">焼肉定食</span> is still my favorite answer. Do not tell the teacher~</p>
   </section>
 
-  <p class="step"><strong>The step:</strong> Dictionary-dive yoji.jitenon.jp. Learn at least 200 to 300 four-character idioms by heart, with their meanings.</p>
+  <p class="step"><strong>The step:</strong> Do a dictionary dive in yoji.jitenon.jp. Learn idioms by heart, with their readings and meanings. Stop when you can infer the meaning of an unknown idiom from its kanji. That usually takes about 200 to 300 idioms.</p>
 
   <div class="go">
     <ul class="hearts">
-      <li>You know at least 200 idioms by heart: four kanji, the reading, and the meaning.</li>
+      <li>You see an unknown idiom in the wild, and you infer its meaning from the kanji.</li>
+      <li>You know the idioms that you studied by heart: four kanji, the reading, and the meaning. The usual count is about 200 to 300.</li>
       <li>You can use ten of them in your own sentences without a pause.</li>
-      <li>You see a new one in the wild, and you guess it right from the kanji.</li>
     </ul>
-    <p class="tease">Two hundred, by heart. Not in a deck. In your head. Show me~ (*ﾉωﾉ)</p>
+    <p class="tease">The meaning from the kanji alone. Not from a deck. From your head. Show me~ (*ﾉωﾉ)</p>
   </div>
 
   <section class="journal journal--yellow">
@@ -141,9 +156,9 @@
     </ul>
     <h3>Tools for this stage</h3>
     <ul class="hearts">
-      <li><a href="https://yoji.jitenon.jp/">yoji.jitenon.jp</a> for the dive.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E5%9B%9B%E5%AD%97%E7%86%9F%E8%AA%9E">Japanese Wikipedia: <span class="jp" lang="ja">四字熟語</span></a> for the families, the history, and the joke.</li>
-      <li><a href="https://apps.ankiweb.net/">Anki</a>, if you want it. This is one of the few stages where cards earn their place. One idiom per card.</li>
+      <li>Use <a href="https://yoji.jitenon.jp/">yoji.jitenon.jp</a> for the dive.</li>
+      <li>Read <a href="https://ja.wikipedia.org/wiki/%E5%9B%9B%E5%AD%97%E7%86%9F%E8%AA%9E">Japanese Wikipedia: <span class="jp" lang="ja">四字熟語</span></a> for the families, the history, and the joke.</li>
+      <li>Use <a href="https://apps.ankiweb.net/">Anki</a> if you want it. This is one of the few stages where cards earn their place. Make one card per idiom.</li>
       <li>Everything else is on the <a href="../tools.html">Tools</a> page.</li>
     </ul>
   </section>

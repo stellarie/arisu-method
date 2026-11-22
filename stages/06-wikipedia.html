@@ -8,15 +8,29 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="../index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="../tools.html">Tools</a><a href="../faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
@@ -61,7 +76,7 @@
       </li>
       <li>
         <h3>Links repeat vocabulary</h3>
-        <p>Articles on one topic share their words. When you follow the links, you meet the same terms again and again. This is repetition that you do not need to plan.</p>
+        <p>Articles on one topic share their words. When you follow the links, you meet the same terms again and again. You get repetition without a plan.</p>
       </li>
       <li>
         <h3>A new register</h3>
@@ -73,7 +88,7 @@
   <section class="journal journal--blue">
     <h2 class="tape">What it feels like</h2>
     <p>It feels endless, in a good way. You start at one article and you end somewhere you did not expect.</p>
-    <p>The formal style feels stiff at first. After a few weeks, it feels clear and very efficient.</p>
+    <p>The formal style feels stiff at first. After a few weeks, it feels clear and efficient.</p>
     <p class="tease">Lost in the links again? That is the method. You are welcome~ (｡-∀-)</p>
   </section>
 
@@ -102,12 +117,12 @@
     <h2 class="tape">Articles to start the chain</h2>
     <p>Start anywhere that you love. If you cannot pick, start here. Each one links to twenty more.</p>
     <ul class="hearts">
-      <li><a href="https://ja.wikipedia.org/wiki/%E5%9B%9B%E5%AD%97%E7%86%9F%E8%AA%9E"><span class="jp" lang="ja">四字熟語</span></a>: the article behind stage 4, with the <span class="jp" lang="ja">焼肉定食</span> joke in it. Read it in Japanese this time.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E7%84%BC%E8%82%89%E5%AE%9A%E9%A3%9F"><span class="jp" lang="ja">焼肉定食</span></a>: yes, it has its own page. Follow the parody link and see where it goes.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E7%8C%AB"><span class="jp" lang="ja">猫</span></a>: you read a whole novel by one. Learn what they are.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E"><span class="jp" lang="ja">日本語</span></a>: the language you are reading, described in itself. Long, formal, and full of the grammar words that Imabi uses.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E6%BC%A2%E6%96%87"><span class="jp" lang="ja">漢文</span></a>: the background for stage 5 and stage 7.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD%E3%83%9A%E3%83%87%E3%82%A3%E3%82%A2"><span class="jp" lang="ja">ウィキペディア</span></a>: the site, about the site. Then click <span class="jp" lang="ja">おまかせ表示</span> in the sidebar and let chance choose.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E5%9B%9B%E5%AD%97%E7%86%9F%E8%AA%9E"><span class="jp" lang="ja">四字熟語</span></a> is the article behind stage 4, and it holds the <span class="jp" lang="ja">焼肉定食</span> joke. Read it in Japanese this time.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E7%84%BC%E8%82%89%E5%AE%9A%E9%A3%9F"><span class="jp" lang="ja">焼肉定食</span></a> has its own page, yes. Follow the parody link and see where it goes.</li>
+      <li>You read a whole novel by a <a href="https://ja.wikipedia.org/wiki/%E7%8C%AB"><span class="jp" lang="ja">猫</span></a>. Learn what they are.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E"><span class="jp" lang="ja">日本語</span></a> describes the language that you are reading, in itself. The article is long, formal, and full of the grammar words that Imabi uses.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E6%BC%A2%E6%96%87"><span class="jp" lang="ja">漢文</span></a> is the background for stage 5 and stage 7.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD%E3%83%9A%E3%83%87%E3%82%A3%E3%82%A2"><span class="jp" lang="ja">ウィキペディア</span></a> is the site, written about itself. Then click <span class="jp" lang="ja">おまかせ表示</span> in the sidebar and let chance choose.</li>
     </ul>
     <p class="tease">Random article button. Three hours. I warned you~</p>
   </section>
@@ -130,8 +145,8 @@
     </ul>
     <h3>Tools for this stage</h3>
     <ul class="hearts">
-      <li><a href="https://yomitan.wiki/">Yomitan</a> with a Japanese-to-Japanese dictionary. Encyclopedia words need encyclopedia definitions.</li>
-      <li><a href="https://kotobank.jp/">Kotobank</a> when Wikipedia itself is the thing you need explained.</li>
+      <li>Use <a href="https://yomitan.wiki/">Yomitan</a> with a Japanese-to-Japanese dictionary. Encyclopedia words need encyclopedia definitions.</li>
+      <li>Use <a href="https://kotobank.jp/">Kotobank</a> when Wikipedia itself is the thing that you need explained.</li>
       <li>Everything else is on the <a href="../tools.html">Tools</a> page.</li>
     </ul>
   </section>

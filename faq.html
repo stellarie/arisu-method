@@ -8,15 +8,29 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,12 +46,13 @@
     <p class="topbar__extra"><a href="tools.html">Tools</a><a href="faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
   <header class="hero">
     <h1>FAQ <span class="heart" aria-hidden="true">♡</span></h1>
-    <p class="hero__lead">The questions that every beginner asks. Read them once. Then stop looking for permission and go read the cat.</p>
+    <p class="hero__lead">These are the questions that every beginner asks. Read them once. Then stop looking for permission. Go read the cat.</p>
   </header>
 
   <section class="journal faq">
@@ -45,7 +60,7 @@
 
     <details>
       <summary>How long does each stage take?</summary>
-      <p>Nobody knows, and the method does not care. A stage ends when its move-on cue is true for you, not when a calendar says so. Stage 1 is usually weeks. Stage 2 is usually months. Stage 5 runs beside stages 2 to 7, so it ends last.</p>
+      <p>Nobody knows, and the method does not care. A stage ends when its move-on cue is true for you, not when a calendar says so. Stage 1 is usually weeks. Stage 2 is usually months. Stage 5 runs beside stages 2 to 7, and it ends with stage 7.</p>
       <p class="tease">You wanted a number so you could feel behind. No number. No feeling behind~</p>
     </details>
 
@@ -56,7 +71,7 @@
 
     <details>
       <summary>Do I need Anki or flashcards?</summary>
-      <p>They are optional. The road repeats words for you through reading. Use cards only where the texts do not repeat enough: four-character idioms in stage 4, <span class="jp" lang="ja">漢文</span> characters in stage 5, and tones in stage 8. If you use cards, keep each card to one word.</p>
+      <p>They are optional. The road repeats words for you through reading. Use cards only where the texts do not repeat enough: four-character idioms in stage 4, <span class="jp" lang="ja">漢文</span> characters in stage 5, and tones in stage 8. If you use cards, keep each card small: one idiom, one reading, one meaning.</p>
       <p class="tease">If your deck is bigger than your pages read, you are collecting, not learning~</p>
     </details>
 
@@ -82,7 +97,7 @@
 
     <details>
       <summary>How do I look up words fast enough?</summary>
-      <p>Use a popup dictionary. Yomitan in the browser, chibipop for games and apps. Hover, read, keep going. Do not write the word down. If it matters, you will meet it again. See the <a href="tools.html">Tools</a> page.</p>
+      <p>Use a popup dictionary. Use Yomitan in the browser and chibipop for games and apps. Hover, read, keep going. Do not write the word down. If it matters, you will meet it again. See the <a href="tools.html#set-it-up">setup steps</a> on the Tools page.</p>
     </details>
 
     <details>
@@ -97,12 +112,12 @@
 
     <details>
       <summary>Why learn four-character idioms at all? People do not talk like that.</summary>
-      <p>They do, more than you think. And the idioms are classical Chinese in miniature. Each one teaches four kanji, their readings, and a piece of the culture. They are the bridge from modern Japanese to stage 5, stage 7, and stage 8. The stage 4 page explains this in full.</p>
+      <p>They do, more than you think. Many of the idioms are classical Chinese in miniature. Each one teaches four kanji, their readings, and a piece of the culture. They are the bridge from modern Japanese to stage 5, stage 7, and stage 8. The stage 4 page explains the idea in full.</p>
     </details>
 
     <details>
       <summary>Why old texts and <span class="jp" lang="ja">漢文</span>? I want modern Japanese.</summary>
-      <p>Because modern Japanese stands on them. Old grammar hides in set phrases, in formal writing, and in jokes. <span class="jp" lang="ja">漢文</span> explains why kanji words are built the way they are. And after a week of old text, a modern newspaper feels like a picture book. That feeling is the reward.</p>
+      <p>Modern Japanese stands on them. Old grammar hides in set phrases, in formal writing, and in jokes. <span class="jp" lang="ja">漢文</span> explains why kanji words are built the way they are. And after a week of old text, a modern newspaper feels like a picture book. That feeling is the reward.</p>
     </details>
 
     <details>
@@ -113,7 +128,7 @@
 
     <details>
       <summary>Why does stage 8 start a whole new language?</summary>
-      <p>Because you earned it. The kanji and the classical Chinese that you collected carry straight over. Chinese reading feels strangely easy at first, and only the sounds start from zero. It is also my way to say: the road never really ends.</p>
+      <p>You earned it. The kanji and the classical Chinese that you collected carry straight over. Chinese reading feels strangely easy at first, and only the sounds start from zero. Stage 8 is also my way to say that the road never ends.</p>
     </details>
   </section>
 

@@ -8,15 +8,29 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="../index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="../tools.html">Tools</a><a href="../faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
@@ -57,7 +72,7 @@
     </svg>
   </header>
 
-  <p class="idea">Start with a hard book on purpose. After it, every other book feels lighter.</p>
+  <p class="idea">Start with a hard book on purpose. After it, every book feels lighter.</p>
 
   <section class="journal">
     <h2 class="tape">Why it works</h2>
@@ -79,8 +94,8 @@
 
   <section class="journal journal--blue">
     <h2 class="tape">What it feels like</h2>
-    <p>It feels slow. One page can take an hour, and some lines stay unclear after three readings. This is normal, and it is part of the method.</p>
-    <p>The first line helps you a little: <span class="jp" lang="ja">吾輩は猫である。名前はまだ無い。</span> The cat has no name yet, and you have no vocabulary yet. You are even.</p>
+    <p>It feels slow. One page can take an hour, and some lines stay unclear after three readings. The slowness is normal, and it is part of the method.</p>
+    <p>The first line helps:<span class="jp" lang="ja">吾輩は猫である。名前はまだ無い。</span> The cat has no name yet, and you have no vocabulary yet. You are even.</p>
     <p class="tease">Crawl if you must. One sentence in a day still counts. Slow is fine. The cat has all day too~ (=^･ω･^=)</p>
   </section>
 
@@ -89,7 +104,7 @@
     <ul class="hearts">
       <li>You look up fewer words on each page.</li>
       <li>You guess meanings from context more often.</li>
-      <li>You stop panicking at old kanji. You just look them up.</li>
+      <li>You stop panicking at old kanji. You look them up.</li>
       <li>You want to know what the cat does next.</li>
     </ul>
     <p class="tease">Look at you, reading a classic. So proud. Not that I care~ (｡•̀ᴗ-)✧</p>
@@ -107,10 +122,10 @@
 
   <section class="journal">
     <h2 class="tape">How to look things up</h2>
-    <p>The cat has many words that you do not know. You look up most of them, so the lookup must be fast. Fast means: point, read, keep going. Never type a word, and never write a word down.</p>
+    <p>The cat has many words that you do not know. You look up most of them, so the lookup must be fast. A fast lookup has three moves: hover, read, keep going. Never type a word. Never write a word down.</p>
     <ul class="hearts">
-      <li><strong>Popup first.</strong> Read the Aozora text in your browser with Yomitan. Hover a word, hold Shift, read the meaning, release. Start with the Jitendex dictionary. Add JMnedict for names, because the cat meets many people.</li>
-      <li><strong>Outside the browser?</strong> If you read in an e-reader or an app, chibipop does the same thing on the screen. Same dictionary files, same hover.</li>
+      <li><strong>Popup first.</strong> Read the Aozora text in your browser with Yomitan. Hover over a word and hold Shift. Read the meaning, then release. Start with the Jitendex dictionary. Add JMnedict for names, because the cat meets many people. The <a href="../tools.html#set-it-up">setup steps</a> are on the Tools page.</li>
+      <li><strong>Outside the browser?</strong> If you read in an e-reader or an app, chibipop does the same job on the screen. It uses the same dictionary files, and you hover the same way.</li>
       <li><strong>Web dictionary second.</strong> When the popup gives five meanings and none fits, open Jisho and search the whole sentence. It splits the sentence into words for you.</li>
       <li><strong>Japanese dictionary later.</strong> After about a third of the book, add a Japanese-to-Japanese dictionary such as Kotobank or Weblio. The English gloss starts to feel thin, and a Japanese definition gives you the real shape of the word.</li>
     </ul>
@@ -121,7 +136,7 @@
 
   <div class="go">
     <ul class="hearts">
-      <li>You finished the book. At any speed. The last page counts, not the clock.</li>
+      <li>You finished the book at any speed. The last page counts, not the clock.</li>
       <li>A page takes minutes now, not an hour.</li>
       <li>You guess a word from context before you look it up.</li>
     </ul>
@@ -135,10 +150,10 @@
     </ul>
     <h3>Tools for this stage</h3>
     <ul class="hearts">
-      <li><a href="https://yomitan.wiki/">Yomitan</a> with <a href="https://jitendex.org/">Jitendex</a>, then <a href="https://github.com/yomidevs/jmdict-yomitan">JMnedict and KANJIDIC</a>.</li>
-      <li><a href="https://github.com/stellarie/chibipop">chibipop</a> for text outside the browser.</li>
-      <li><a href="https://jisho.org/">Jisho</a> for whole sentences.</li>
-      <li><a href="https://kotobank.jp/">Kotobank</a> and <a href="https://www.weblio.jp/">Weblio</a> when English glosses stop being enough.</li>
+      <li>Use <a href="https://yomitan.wiki/">Yomitan</a> with <a href="https://jitendex.org/">Jitendex</a>. Add <a href="https://github.com/yomidevs/jmdict-yomitan">JMnedict and KANJIDIC</a> after it.</li>
+      <li>Use <a href="https://github.com/stellarie/chibipop">chibipop</a> for text outside the browser.</li>
+      <li>Use <a href="https://jisho.org/">Jisho</a> for whole sentences.</li>
+      <li>Use <a href="https://kotobank.jp/">Kotobank</a> and <a href="https://www.weblio.jp/">Weblio</a> when English glosses stop being enough.</li>
       <li>Everything else is on the <a href="../tools.html">Tools</a> page.</li>
     </ul>
   </section>

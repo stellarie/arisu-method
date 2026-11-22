@@ -1,12 +1,31 @@
-/* Heart Road: sticker-journal theme. */
+/* Heart Road: sticker-journal theme.
 
-:root {
+   Themes are token sets, picked by data-theme on <html>. With no data-theme,
+   the site follows prefers-color-scheme. Every theme sets every token.
+
+   The names are old: "pink" means the accent hue of each theme, whatever it is.
+   --bg, --card      page and card surfaces
+   --ink, --muted    body text and quiet text
+   --pink            decoration only: borders, bullets, dotted road (3:1 on bg)
+   --pink-deep       accent text: links, teases, small headings (4.5:1 on bg, card, soft)
+   --pink-soft       soft fill for notes and the idea box
+   --accent          fill of labels, pills, and road hearts
+   --on-accent       text on --accent (4.5:1)
+   --line, --shadow  rules and the card shadow
+   --tape-1 to 4     tape and tag fills (ink text on them, 4.5:1)
+   --hearts          the page pattern, drawn in the theme's own hue
+   The picker swatches carry data-theme too, so each one shows its own colors. */
+
+:root,
+.swatch[data-theme="light"] {
   --bg: #ffffff;
   --ink: #2a1f28;
-  --muted: #7a6474;
-  --pink: #ff6fae;
-  --pink-deep: #e2468f;
+  --muted: #6f5a69;
+  --pink: #f4549a;
+  --pink-deep: #b8225f;
   --pink-soft: #ffe3ef;
+  --accent: #d6336f;
+  --on-accent: #ffffff;
   --card: #ffffff;
   --line: #f3c6db;
   --tape-1: #ffd1e4;
@@ -19,13 +38,15 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme]) {
     --bg: #0c0a0c;
     --ink: #fbeff5;
     --muted: #c3a9b8;
     --pink: #ff7fb8;
     --pink-deep: #ff9cc8;
     --pink-soft: #3a1528;
+    --accent: #ff7fb8;
+    --on-accent: #2a0f1c;
     --card: #17121a;
     --line: #4a2338;
     --tape-1: #6b2a4b;
@@ -33,17 +54,21 @@
     --tape-3: #5c4c1c;
     --tape-4: #1f4a35;
     --shadow: 0 6px 0 #2f1424;
+    --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23ff7fb8'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
     color-scheme: dark;
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+.swatch[data-theme="dark"] {
   --bg: #0c0a0c;
   --ink: #fbeff5;
   --muted: #c3a9b8;
   --pink: #ff7fb8;
   --pink-deep: #ff9cc8;
   --pink-soft: #3a1528;
+  --accent: #ff7fb8;
+  --on-accent: #2a0f1c;
   --card: #17121a;
   --line: #4a2338;
   --tape-1: #6b2a4b;
@@ -51,12 +76,103 @@
   --tape-3: #5c4c1c;
   --tape-4: #1f4a35;
   --shadow: 0 6px 0 #2f1424;
+  --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23ff7fb8'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
+/* Matcha: a green tea shop, light. */
+:root[data-theme="matcha"],
+.swatch[data-theme="matcha"] {
+  --bg: #f4f8ee;
+  --ink: #1d2a1c;
+  --muted: #526749;
+  --pink: #4f9a3f;
+  --pink-deep: #2c6a30;
+  --pink-soft: #e1efd2;
+  --accent: #3b7a35;
+  --on-accent: #ffffff;
+  --card: #fcfef9;
+  --line: #c5dcb2;
+  --tape-1: #d9eec2;
+  --tape-2: #d3ebe6;
+  --tape-3: #f4ecb5;
+  --tape-4: #e4f0cf;
+  --shadow: 0 6px 0 #d3e4c1;
+  --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%236aa84f'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* Ramune: a cold bottle of soda, light. */
+:root[data-theme="ramune"],
+.swatch[data-theme="ramune"] {
+  --bg: #f1f9fe;
+  --ink: #12263a;
+  --muted: #476a85;
+  --pink: #2f95d0;
+  --pink-deep: #125f98;
+  --pink-soft: #dbeffb;
+  --accent: #1a6fae;
+  --on-accent: #ffffff;
+  --card: #ffffff;
+  --line: #b9dcf0;
+  --tape-1: #cfe8f9;
+  --tape-2: #d6f3ea;
+  --tape-3: #fde6ef;
+  --tape-4: #e3dcfa;
+  --shadow: 0 6px 0 #c9e4f4;
+  --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%233fa9e0'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* Yuzu: citrus peel and honey, light. Labels are yellow with dark text. */
+:root[data-theme="yuzu"],
+.swatch[data-theme="yuzu"] {
+  --bg: #fffbe8;
+  --ink: #2d2410;
+  --muted: #655724;
+  --pink: #c98200;
+  --pink-deep: #8a5200;
+  --pink-soft: #ffeeb0;
+  --accent: #ffd23f;
+  --on-accent: #2d2410;
+  --card: #fffdf4;
+  --line: #ecd88a;
+  --tape-1: #ffe6a0;
+  --tape-2: #d9efd4;
+  --tape-3: #ffd9c9;
+  --tape-4: #e4def7;
+  --shadow: 0 6px 0 #f2e1a0;
+  --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23f0b400'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* Midnight: a violet night sky, dark. */
+:root[data-theme="midnight"],
+.swatch[data-theme="midnight"] {
+  --bg: #120f24;
+  --ink: #eeeaff;
+  --muted: #b4acd8;
+  --pink: #b79cff;
+  --pink-deep: #cbb9ff;
+  --pink-soft: #2d2558;
+  --accent: #b79cff;
+  --on-accent: #1a1236;
+  --card: #1c1836;
+  --line: #3f3671;
+  --tape-1: #4a3a7c;
+  --tape-2: #27406b;
+  --tape-3: #5a4a2a;
+  --tape-4: #28503f;
+  --shadow: 0 6px 0 #0a0818;
+  --hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23b79cff'%3E%3Cpath opacity='.16' d='M14 20c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z'/%3E%3Cpath opacity='.10' d='M66 60c-1.5-2.2-5-1.5-5 1.4 0 2.2 5 5 5 5s5-2.8 5-5c0-2.9-3.5-3.6-5-1.4z'/%3E%3Cpath opacity='.12' d='M78 14c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3Cpath opacity='.08' d='M30 76c-1-1.5-3.4-1-3.4 1 0 1.5 3.4 3.4 3.4 3.4s3.4-1.9 3.4-3.4c0-2-2.4-2.5-3.4-1z'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* Base */
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 
 body {
   margin: 0;
@@ -65,27 +181,49 @@ body {
   color: var(--ink);
   font-family: "Zen Maru Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.05rem;
-  line-height: 1.75;
+  font-weight: 400;
+  line-height: 1.8;
+  overflow-wrap: break-word;
 }
+
+strong, b { font-weight: 700; }
+
+::selection { background: var(--pink-soft); color: var(--ink); }
 
 .jp { font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
 
-a { color: var(--pink-deep); text-underline-offset: 3px; }
-a:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; border-radius: 6px; }
+a { color: var(--pink-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:where(a, button, summary):focus-visible {
+  outline: 3px dashed var(--pink-deep);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+code {
+  padding: 0 .4em;
+  background: var(--pink-soft);
+  border-radius: 8px;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 16px; background: var(--card); padding: 8px 12px; z-index: 9; }
 
-/* Top bar */
+/* Top bar: brand on the left, the Theme and Stages menus on the right */
 
 .topbar {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  max-width: 980px;
+  gap: 10px 12px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 18px 16px;
+  padding: 16px;
 }
 
 .topbar__brand {
@@ -93,37 +231,147 @@ a:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; border-r
   color: var(--ink);
   text-decoration: none;
   font-size: 1.1rem;
+  line-height: 1.4;
 }
 .topbar__brand::before { content: "♡ "; color: var(--pink); }
 
-.topbar__menu { position: relative; }
-.topbar__menu summary {
+.topbar__tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.topbar__menu summary,
+.topbar__theme summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 40px;
+  padding: 6px 16px;
   list-style: none;
   cursor: pointer;
-  background: var(--pink);
-  color: #fff;
+  border: 2px solid var(--accent);
   border-radius: 999px;
-  padding: 6px 16px;
-  font-weight: 700;
+  font-weight: 500;
+  user-select: none;
 }
-.topbar__menu summary::-webkit-details-marker { display: none; }
+.topbar__menu summary::-webkit-details-marker,
+.topbar__theme summary::-webkit-details-marker { display: none; }
+
+.topbar__menu summary { background: var(--accent); color: var(--on-accent); }
+.topbar__theme summary { background: var(--card); color: var(--ink); border-color: var(--line); }
+.topbar__menu[open] summary { box-shadow: 0 0 0 3px var(--pink-soft); }
+.topbar__theme[open] summary { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+
+/* The dot shows the colors of the theme that is active now */
+.theme-dot {
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 50%, var(--pink-soft) 50%);
+  box-shadow: inset 0 0 0 2px var(--pink-deep);
+}
+
+/* Without the script the picker has nothing to do, so it stays hidden */
+.topbar__theme { display: none; }
+.theme-ready .topbar__theme { display: block; }
+
 .topbar__panel {
   position: absolute;
-  right: 0;
+  right: 16px;
   z-index: 5;
-  width: min(300px, calc(100vw - 32px));
-  margin: 8px 0 0;
-  padding: 10px 14px 10px 34px;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  margin: 6px 0 0;
+  padding: 12px 14px;
   background: var(--card);
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: var(--shadow);
+  transform-origin: top right;
 }
-.topbar__menu ol { margin: 0; padding: 0 0 0 4px; }
+
+.topbar__menu ol { margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.topbar__menu li { counter-increment: stage; }
+.topbar__menu li a {
+  display: flex;
+  gap: .7em;
+  align-items: flex-start;
+  padding: 6px 10px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.45;
+  transition: background-color .15s ease;
+}
+.topbar__menu li a::before {
+  content: counter(stage);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-top: .05em;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  font-size: .82em;
+  font-weight: 500;
+}
+.topbar__menu li a:hover { background: var(--pink-soft); }
+
+.topbar__menu .topbar__extra {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed var(--line);
+  font-weight: 500;
+}
+.topbar__menu .topbar__extra a {
+  padding: 2px 16px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  text-decoration: none;
+}
+
+.theme-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-panel button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+  transition: translate .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.theme-panel button:hover { translate: 0 -2px; border-color: var(--pink); }
+.theme-panel button[aria-pressed="true"] { background: var(--pink-soft); border-color: var(--pink-deep); }
+.theme-panel button[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--pink-deep);
+  font-weight: 500;
+}
+.theme-panel .theme-auto { grid-column: 1 / -1; }
+
+.swatch {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: linear-gradient(135deg, var(--bg) 0 50%, var(--accent) 50% 100%);
+}
+.swatch--auto { color: #2a1f28; border-color: currentColor; background: linear-gradient(135deg, #ffffff 0 50%, #17121a 50% 100%); }
 
 /* Layout */
 
-main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+main { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
 
 h1, h2, h3 {
   font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
@@ -136,10 +384,10 @@ h1, h2, h3 {
 
 .hero {
   text-align: center;
-  padding: 32px 0 8px;
+  padding: 36px 0 8px;
 }
 .hero h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0 0 8px; }
-.hero h1 .heart { color: var(--pink); }
+.hero h1 .heart { display: inline-block; color: var(--pink); }
 .hero__lead { max-width: 36em; margin: 0 auto; color: var(--muted); }
 
 .note {
@@ -185,9 +433,13 @@ h1, h2, h3 {
   justify-self: center;
   width: 64px;
   height: 58px;
-  color: var(--pink);
+  color: var(--accent);
 }
-.stop__heart text { fill: #fff; font: 700 20px "Mochiy Pop One", sans-serif; }
+.stop__heart text { fill: var(--on-accent); font: 400 20px "Mochiy Pop One", sans-serif; }
+
+/* A thin outline keeps a pale accent heart (yuzu) visible on its page */
+.stop__heart, .badge { overflow: visible; }
+.stop__heart path, .badge path { stroke: var(--pink-deep); stroke-width: 2; stroke-linejoin: round; }
 
 .stop__card {
   grid-row: 1;
@@ -199,15 +451,14 @@ h1, h2, h3 {
   box-shadow: var(--shadow);
   color: var(--ink);
   text-decoration: none;
-  transition: transform .2s ease;
 }
-.stop__card:hover { transform: translateY(-3px) rotate(-.6deg); }
 .stop:nth-child(odd) .stop__card { grid-column: 1; }
 .stop:nth-child(even) .stop__card { grid-column: 3; }
 
 .stop__card h2 { font-size: 1.1rem; margin: 0; }
-.stop__card .stop__sub { margin: 0 0 6px; color: var(--pink-deep); font-size: .88rem; font-weight: 700; }
+.stop__card .stop__sub { margin: 0 0 6px; color: var(--pink-deep); font-size: .88rem; font-weight: 500; }
 .stop__card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.stop__card .stop__tease { margin-top: 6px; color: var(--pink-deep); font-size: .88rem; font-weight: 500; }
 
 .ribbon {
   display: inline-block;
@@ -224,7 +475,7 @@ h1, h2, h3 {
   .stop { grid-template-columns: 60px 1fr; gap: 10px; }
   .stop__heart { grid-column: 1; width: 52px; height: 48px; }
   .stop:nth-child(odd) .stop__card,
-  .stop:nth-child(even) .stop__card { grid-column: 2; }
+  .stop:nth-child(even) .stop__card { grid-column: 2; padding: 14px 16px; }
 }
 
 /* Stage page: journal */
@@ -241,13 +492,13 @@ h1, h2, h3 {
   grid-row: span 3;
   width: 110px;
   height: 100px;
-  color: var(--pink);
+  color: var(--accent);
 }
-.badge text { fill: #fff; font: 400 34px "Mochiy Pop One", sans-serif; }
+.badge text { fill: var(--on-accent); font: 400 34px "Mochiy Pop One", sans-serif; }
 
 .page-head h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.8rem); }
-.page-head__kicker { margin: 0; color: var(--muted); font-weight: 700; }
-.page-head__sub { margin: 0; color: var(--pink-deep); font-weight: 700; font-size: 1.05rem; }
+.page-head__kicker { margin: 0; color: var(--muted); font-weight: 500; }
+.page-head__sub { margin: 0; color: var(--pink-deep); font-weight: 500; font-size: 1.05rem; }
 
 .sticker {
   grid-column: 3;
@@ -260,8 +511,8 @@ h1, h2, h3 {
 
 .idea {
   position: relative;
-  margin: 28px 0;
-  padding: 26px 28px;
+  margin: 32px 0 28px;
+  padding: 28px 28px 26px;
   background: var(--pink-soft);
   border-radius: 28px;
   font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
@@ -274,22 +525,28 @@ h1, h2, h3 {
   top: -14px;
   left: 24px;
   padding: 0 12px;
-  background: var(--pink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 999px;
+  font-family: "Zen Maru Gothic", sans-serif;
   font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.8;
 }
 
 .journal {
-  margin: 36px 0;
-  padding: 30px 24px 22px;
+  position: relative;
+  margin: 40px 0;
+  padding: 32px 26px 22px;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 calc(1.75em - 1px), var(--line) calc(1.75em - 1px) 1.75em),
+    repeating-linear-gradient(to bottom, transparent 0 calc(1.8em - 1px), color-mix(in srgb, var(--line) 60%, transparent) calc(1.8em - 1px) 1.8em),
     var(--card);
   border-radius: 6px 22px 22px 22px;
   box-shadow: var(--shadow);
-  position: relative;
 }
+
+/* Keep lines near 45 characters on wide screens; grids may use the full card */
+.journal > :where(p, ol, dl, h3, .hearts, .crossed, .kanbun) { max-width: 44em; }
 
 .tape {
   position: absolute;
@@ -298,6 +555,7 @@ h1, h2, h3 {
   margin: 0;
   padding: 4px 18px;
   font-size: 1.05rem;
+  color: var(--ink);
   background: var(--tape-1);
   transform: rotate(-2deg);
   clip-path: polygon(3% 0, 100% 4%, 97% 100%, 0 94%);
@@ -305,10 +563,11 @@ h1, h2, h3 {
 .journal--blue .tape { background: var(--tape-2); transform: rotate(1.5deg); }
 .journal--yellow .tape { background: var(--tape-3); transform: rotate(-1deg); }
 .journal--green .tape { background: var(--tape-4); transform: rotate(2deg); }
+.journal--pink .tape { background: var(--tape-1); transform: rotate(-2.5deg); }
 
 .why {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   margin: 8px 0 0;
   padding: 0;
@@ -327,33 +586,88 @@ h1, h2, h3 {
 .hearts li { padding-left: 1.6em; position: relative; }
 .hearts li::before { content: "♡"; position: absolute; left: 0; color: var(--pink); }
 
+.crossed { list-style: none; padding: 0; margin: 0; }
+.crossed li { position: relative; padding-left: 1.7em; }
+.crossed li::before { content: "✕"; position: absolute; left: .1em; color: var(--pink-deep); font-weight: 500; }
+
+/* The step: one soft box with the label as a pill */
 .step {
-  margin: 36px auto;
-  max-width: 34em;
-  text-align: center;
-  color: var(--muted);
+  max-width: 40em;
+  margin: 40px auto 28px;
+  padding: 18px 22px;
+  background: var(--pink-soft);
+  border-radius: 22px;
+  color: var(--ink);
 }
-.step strong { color: var(--ink); }
+.step strong {
+  display: inline-block;
+  margin-right: .5em;
+  padding: 0 .9em;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-size: .88em;
+  font-weight: 500;
+}
+
+/* Move-on cue: a stamped checklist under the step */
+.go {
+  position: relative;
+  max-width: 40em;
+  margin: 0 auto 40px;
+  padding: 22px 22px 16px;
+  border: 3px dashed var(--pink);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transform: rotate(-.6deg);
+}
+.go::before {
+  content: "move on when ♡";
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  padding: 0 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.go ul { margin: 0; }
+.go .hearts li::before { content: "✓"; color: var(--pink-deep); font-weight: 500; }
 
 .pager {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 40px;
+  margin-top: 44px;
 }
 .pager a {
-  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 22px;
   border-radius: 999px;
   background: var(--card);
-  border: 2px solid var(--pink);
+  border: 2px solid var(--pink-deep);
+  color: var(--pink-deep);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 500;
 }
-.pager__next { margin-left: auto; background: var(--pink) !important; color: #fff !important; }
+.pager .pager__prev { margin-right: auto; }
+.pager .pager__next { margin-left: auto; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 560px) {
+  .pager { flex-direction: column; }
+  .pager a { justify-content: center; text-align: center; }
+  .pager .pager__prev, .pager .pager__next { margin: 0; }
+}
 
 footer {
-  max-width: 980px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 24px 16px 40px;
   text-align: center;
@@ -361,7 +675,100 @@ footer {
   font-size: .9rem;
 }
 
-/* Motion */
+@media (max-width: 640px) {
+  .page-head { grid-template-columns: auto minmax(0, 1fr); }
+  .sticker { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 190px; }
+  .badge { width: 80px; height: 72px; }
+  .journal { padding: 30px 18px 20px; }
+  .idea { padding: 26px 20px 22px; }
+}
+
+/* SVG fills from tokens */
+.fill-card { fill: var(--card); }
+.fill-pink { fill: var(--pink); }
+.fill-tape { fill: var(--tape-3); }
+.fill-soft { fill: var(--pink-soft); }
+.stroke-card { stroke: var(--card); }
+.stroke-pink { stroke: var(--pink); }
+
+.sticker-text { fill: currentColor; font: 400 54px "Zen Maru Gothic", sans-serif; }
+.sticker-text--sm { font-size: 34px; }
+.sticker-text--seal { fill: var(--pink-deep); font-size: 76px; font-weight: 500; }
+
+/* Smug-cute lines sit apart from the facts */
+.tease { color: var(--pink-deep); font-weight: 500; }
+
+.outro { margin: 8px auto 0; text-align: center; font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif; color: var(--pink-deep); }
+.note a { font-weight: 500; }
+
+/* Hero pills to Tools and FAQ */
+.hero__links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; }
+.pill {
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.pill--soft { background: var(--card); border-color: var(--pink); color: var(--pink-deep); }
+
+/* Tools page */
+.tools { margin: 8px 0 0; }
+.tools dt { font-weight: 500; margin-top: 14px; }
+.tools dt:first-child { margin-top: 0; }
+.tools dd { margin: 2px 0 0; color: var(--muted); }
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  background: var(--tape-2);
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--ink);
+  vertical-align: middle;
+}
+.tag--pink { background: var(--tape-1); }
+
+/* Set it up once: four numbered parts, each part a short ordered list */
+#set-it-up h3 {
+  margin: 28px 0 10px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--line);
+  color: var(--pink-deep);
+  font-size: 1.1rem;
+}
+#set-it-up ol { margin: 0 0 12px; padding-left: 1.6em; }
+#set-it-up li { margin: 6px 0; padding-left: .3em; }
+#set-it-up li::marker { color: var(--pink-deep); font-weight: 500; }
+
+/* FAQ page */
+.faq details {
+  margin: 14px 0;
+  padding: 10px 18px;
+  background: var(--bg);
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.faq details[open] { border-style: solid; border-color: var(--pink); background: var(--card); }
+.faq summary {
+  cursor: pointer;
+  font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+}
+.faq summary::marker { color: var(--pink); }
+.faq details p { margin: 8px 0 4px; }
+
+/* Stage-only extras */
+.kanbun { list-style: none; padding: 0; margin: 0; }
+.kanbun li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.kanbun li:last-child { border-bottom: 0; }
+.kanbun .jp { font-size: 1.15rem; font-weight: 500; margin-right: .5em; }
+
+/* Motion. Every effect lives here; the reduce block below turns all of it off. */
 
 .float { animation: float 4s ease-in-out infinite; transform-origin: center; }
 .float--slow { animation-duration: 6s; }
@@ -375,128 +782,109 @@ footer {
   50% { transform: rotate(9deg); }
 }
 
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes pop {
+  from { opacity: 0; scale: .6; rotate: -14deg; }
+  65% { scale: 1.08; rotate: 3deg; }
+}
+@keyframes beat {
+  0%, 60%, 100% { scale: 1; }
+  15% { scale: 1.25; }
+  30% { scale: 1.05; }
+  42% { scale: 1.18; }
+}
+@keyframes drop {
+  from { opacity: 0; translate: 0 -8px; scale: .96; }
+}
+@keyframes reveal {
+  from { opacity: 0; translate: 0 22px; }
+}
+@keyframes heart-in {
+  from { opacity: 0; scale: .5; }
+}
+@keyframes wiggle {
+  25% { rotate: -14deg; scale: 1.2; }
+  60% { rotate: 10deg; scale: 1.2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* One page-load moment: the badge pops, the head rises, the sticker lands */
+  .page-head .badge { animation: pop .7s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+  .page-head__kicker { animation: rise .5s ease .1s backwards; }
+  .page-head h1 { animation: rise .55s ease .18s backwards; }
+  .page-head__sub { animation: rise .55s ease .26s backwards; }
+  .page-head .sticker { animation: pop .8s cubic-bezier(.34, 1.56, .64, 1) .3s backwards; }
+  .hero h1 { animation: rise .6s ease backwards; }
+  .hero .hero__links, .hero .hero__lead, .hero .note { animation: rise .6s ease .15s backwards; }
+  .hero h1 .heart { animation: beat 2.8s ease-in-out 1.2s infinite; }
+
+  /* Answers to a click or hover */
+  .topbar__menu[open] .topbar__panel,
+  .topbar__theme[open] .topbar__panel { animation: drop .2s ease-out; }
+  .faq details[open] > :not(summary) { animation: rise .3s ease backwards; }
+  .theme-panel button[aria-pressed="true"]::after { animation: pop .35s ease backwards; }
+  .topbar__menu summary,
+  .topbar__theme summary,
+  .pill,
+  .pager a { transition: translate .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  .topbar__menu summary:hover,
+  .topbar__theme summary:hover,
+  .pill:hover,
+  .pager a:hover,
+  .pager a:focus-visible { translate: 0 -2px; }
+
+  .stop__card {
+    transition: translate .22s ease, rotate .22s ease, border-color .22s ease;
+  }
+  .stop__card:hover,
+  .stop__card:focus-visible { translate: 0 -4px; rotate: -.6deg; border-color: var(--pink); }
+  .stop:nth-child(even) .stop__card:hover,
+  .stop:nth-child(even) .stop__card:focus-visible { rotate: .6deg; }
+
+  .stop__heart { transition: rotate .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .stop:hover .stop__heart { rotate: -8deg; }
+
+  .why li { transition: translate .2s ease, border-color .2s ease; }
+  .why li:hover { translate: 0 -3px; border-color: var(--pink); }
+
+  .hearts li:hover::before { animation: wiggle .45s ease; }
+
+  .sticker { transition: rotate .4s cubic-bezier(.34, 1.56, .64, 1); }
+  .sticker:hover { rotate: -6deg; }
+
+  /* Theme change: colors glide for a moment. The script sets the class. */
+  .theme-fading, .theme-fading *, .theme-fading *::before, .theme-fading *::after {
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease,
+      fill .35s ease, stroke .35s ease, box-shadow .35s ease !important;
+  }
+}
+
+/* Scroll reveals only where the browser can link them to the scroll position.
+   Other browsers show everything at once. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journal, .step, .go, .idea, .stop, .faq details {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .stop__heart {
+      animation: heart-in linear backwards, float 4s ease-in-out infinite;
+      animation-timeline: view(), auto;
+      animation-range: entry 10% entry 70%, normal;
+    }
+    .stop__heart.float--slow { animation-duration: auto, 6s; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
-
-@media (max-width: 640px) {
-  .page-head { grid-template-columns: auto minmax(0, 1fr); }
-  .sticker { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 190px; }
-  .badge { width: 80px; height: 72px; }
-}
-
-/* SVG fills from tokens */
-.fill-card { fill: var(--card); }
-.fill-pink { fill: var(--pink); }
-.fill-tape { fill: var(--tape-3); }
-.stroke-card { stroke: var(--card); }
-
-.stroke-pink { stroke: var(--pink); }
-
-.sticker-text { fill: currentColor; font: 400 54px "Zen Maru Gothic", sans-serif; }
-.sticker-text--sm { font-size: 34px; }
-.sticker-text--seal { fill: var(--pink-deep); font-size: 76px; font-weight: 700; }
-
-/* Smug-cute lines sit apart from the facts */
-.tease { color: var(--pink-deep); font-weight: 700; }
-.stop__card .stop__tease { margin-top: 6px; color: var(--pink-deep); font-size: .88rem; font-weight: 700; }
-
-.journal--pink .tape { background: var(--tape-1); transform: rotate(-2.5deg); }
-.crossed { list-style: none; padding: 0; margin: 0; }
-.crossed li { position: relative; padding-left: 1.7em; }
-.crossed li::before { content: "✕"; position: absolute; left: .1em; color: var(--pink-deep); font-weight: 700; }
-
-.outro { margin: 8px auto 0; text-align: center; font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif; color: var(--pink-deep); }
-.note a { font-weight: 700; }
-
-/* Hero pills to Tools and FAQ */
-.hero__links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; }
-.pill {
-  padding: 8px 22px;
-  border-radius: 999px;
-  background: var(--pink);
-  border: 2px solid var(--pink);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-}
-.pill--soft { background: var(--card); color: var(--pink-deep); }
-.pill:hover { transform: translateY(-2px); }
-.fill-soft { fill: var(--pink-soft); }
-.pager__prev { margin-right: auto; }
-
-/* Top bar: extra links under the stage list */
-.topbar__menu .topbar__extra {
-  margin: 8px 0 0 -20px;
-  padding-top: 6px;
-  border-top: 2px dashed var(--line);
-  font-weight: 700;
-}
-.topbar__menu .topbar__extra a { margin-right: 12px; }
-
-/* Move-on cue: a stamp under the step */
-.go {
-  position: relative;
-  max-width: 34em;
-  margin: 0 auto 36px;
-  padding: 16px 22px 14px;
-  border: 3px dashed var(--pink);
-  border-radius: 22px;
-  background: var(--card);
-  transform: rotate(-.6deg);
-}
-.go::before {
-  content: "move on when ♡";
-  position: absolute;
-  top: -13px;
-  left: 20px;
-  padding: 0 12px;
-  background: var(--pink);
-  color: #fff;
-  border-radius: 999px;
-  font-size: .85rem;
-  font-weight: 700;
-}
-.go ul { margin: 0; }
-
-/* Tools page */
-.tools { margin: 8px 0 0; }
-.tools dt { font-weight: 700; margin-top: 14px; }
-.tools dt:first-child { margin-top: 0; }
-.tools dd { margin: 2px 0 0; color: var(--muted); }
-.tools dd .tease { display: block; }
-.tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 10px;
-  background: var(--tape-2);
-  border-radius: 999px;
-  font-size: .78rem;
-  font-weight: 700;
-  color: var(--ink);
-  vertical-align: middle;
-}
-.tag--pink { background: var(--tape-1); }
-
-/* FAQ page */
-.faq details {
-  margin: 14px 0;
-  padding: 10px 18px;
-  background: var(--bg);
-  border: 2px dashed var(--line);
-  border-radius: 18px;
-}
-.faq summary {
-  cursor: pointer;
-  font-weight: 700;
-  font-family: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
-  font-weight: 400;
-}
-.faq summary::marker { color: var(--pink); }
-.faq details p { margin: 8px 0 4px; }
-
-/* Stage-only extras */
-.kanbun { list-style: none; padding: 0; margin: 0; }
-.kanbun li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.kanbun li:last-child { border-bottom: 0; }
-.kanbun .jp { font-size: 1.15rem; font-weight: 700; margin-right: .5em; }

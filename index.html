@@ -8,15 +8,29 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="tools.html">Tools</a><a href="faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
@@ -43,7 +58,7 @@
   <ol class="road">
     <li class="stop">
       <svg class="stop__heart float" viewBox="0 0 64 58" role="img"><title>Stage 1</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">1</text></svg>
-      <a class="stop__card" href="stages/01-kana-tae-kim.html"><h2>Baby steps</h2><p class="stop__sub">Kana and Tae Kim</p><p>Learn just enough grammar to survive a sentence. Then stop.</p><p class="stop__tease">Yes, stop. You can do that, right?</p></a>
+      <a class="stop__card" href="stages/01-kana-tae-kim.html"><h2>Baby steps</h2><p class="stop__sub">Kana and Tae Kim</p><p>Learn just enough grammar to survive one sentence. Then stop.</p><p class="stop__tease">Yes, stop. You can do that, right?</p></a>
     </li>
     <li class="stop">
       <svg class="stop__heart float float--slow" viewBox="0 0 64 58" role="img"><title>Stage 2</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">2</text></svg>
@@ -59,7 +74,7 @@
     </li>
     <li class="stop">
       <svg class="stop__heart float" viewBox="0 0 64 58" role="img"><title>Stage 5</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">5</text></svg>
-      <a class="stop__card" href="stages/05-hannya-gishi.html"><h2>A primer on old text</h2><p class="stop__sub"><span class="jp" lang="ja">般若心経</span> and <span class="jp" lang="ja">魏志倭人伝</span></p><p>A slow thread of classical Chinese. Your own reading makes it stay.</p><p class="stop__tease">Your interpretation. Not the internet's~</p><span class="ribbon">Runs beside stages 2 to 7</span></a>
+      <a class="stop__card" href="stages/05-hannya-gishi.html"><h2>A primer on old text</h2><p class="stop__sub"><span class="jp" lang="ja">般若心経</span> and <span class="jp" lang="ja">魏志倭人伝</span></p><p>A slow thread of classical Chinese. Your own interpretation makes it stay.</p><p class="stop__tease">Your interpretation. Not the internet's~</p><span class="ribbon">Runs beside stages 2 to 7</span></a>
     </li>
     <li class="stop">
       <svg class="stop__heart float float--slow" viewBox="0 0 64 58" role="img"><title>Stage 6</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">6</text></svg>
@@ -67,11 +82,11 @@
     </li>
     <li class="stop">
       <svg class="stop__heart float" viewBox="0 0 64 58" role="img"><title>Stage 7</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">7</text></svg>
-      <a class="stop__card" href="stages/07-old-texts.html"><h2>Even more old text</h2><p class="stop__sub">Really old texts</p><p>Old Japanese builds stamina. After it, modern Japanese feels easy.</p><p class="stop__tease">Ancient grammar? You will cry. Cutely~</p></a>
+      <a class="stop__card" href="stages/07-old-texts.html"><h2>Even more old text</h2><p class="stop__sub">Really old texts</p><p>Classical Japanese builds stamina. After it, modern Japanese feels easy.</p><p class="stop__tease">Ancient grammar? You will cry. Cutely~</p></a>
     </li>
     <li class="stop">
       <svg class="stop__heart float float--slow" viewBox="0 0 64 58" role="img"><title>Stage 8</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">8</text></svg>
-      <a class="stop__card" href="stages/08-chinese.html"><h2>Congratulations, you can now start Chinese</h2><p class="stop__sub">Chinese</p><p>The kanji that you collected now carry over.</p><p class="stop__tease">Congrats. Now do it all again~</p></a>
+      <a class="stop__card" href="stages/08-chinese.html"><h2>Congratulations, you can now start Chinese</h2><p class="stop__sub">Chinese</p><p>The kanji and classical Chinese that you collected now carry over.</p><p class="stop__tease">Congrats. Now do it all again~</p></a>
     </li>
   </ol>
 

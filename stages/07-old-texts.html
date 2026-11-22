@@ -4,19 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Even more old text · Really old texts | Arisu's Guide to Japanese</title>
-<meta name="description" content="Why stage 7 of the Arisu Method works: Old Japanese builds stamina. After it, modern Japanese feels easy.">
+<meta name="description" content="Why stage 7 of the Arisu Method works: Classical Japanese builds stamina. After it, modern Japanese feels easy.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
   <a class="topbar__brand" href="../index.html">Arisu's Guide to Japanese</a>
-  <details class="topbar__menu">
+  <div class="topbar__tools">
+  <details class="topbar__theme" name="topbar-menu">
+    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+    <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
+      <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" data-theme-pick="matcha" aria-pressed="false"><span class="swatch" data-theme="matcha" aria-hidden="true"></span>Matcha</button>
+      <button type="button" data-theme-pick="ramune" aria-pressed="false"><span class="swatch" data-theme="ramune" aria-hidden="true"></span>Ramune</button>
+      <button type="button" data-theme-pick="yuzu" aria-pressed="false"><span class="swatch" data-theme="yuzu" aria-hidden="true"></span>Yuzu</button>
+      <button type="button" data-theme-pick="midnight" aria-pressed="false"><span class="swatch" data-theme="midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
+    </div>
+  </details>
+  <details class="topbar__menu" name="topbar-menu">
     <summary>Stages</summary>
     <div class="topbar__panel">
     <ol>
@@ -32,6 +46,7 @@
     <p class="topbar__extra"><a href="../tools.html">Tools</a><a href="../faq.html">FAQ</a></p>
     </div>
   </details>
+  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
@@ -52,19 +67,18 @@
     </svg>
   </header>
 
-  <!-- VERIFY: example texts 方丈記 and 枕草子 are drafter suggestions -->
-  <p class="idea">Read really old Japanese texts. They are hard, and they stay hard. That is exactly why modern Japanese feels easy afterwards.</p>
+  <p class="idea">Read classical Japanese texts. They are hard, and they stay hard. Their difficulty is why modern Japanese feels easy afterwards.</p>
 
   <section class="journal">
     <h2 class="tape">Why it works</h2>
     <ul class="why">
       <li>
         <h3>Depth</h3>
-        <p>Old texts show where modern words and kanji came from. You see a word in its first form, and the modern form starts to make sense.</p>
+        <p>Old texts show where modern words came from. You see a word in its first form, and the modern form starts to make sense.</p>
       </li>
       <li>
         <h3>Stamina</h3>
-        <p>Old grammar and old spelling slow you down a lot. When you can crawl through them, a modern newspaper feels easy.</p>
+        <p>Old grammar and old spelling slow you down. When you can crawl through them, a modern newspaper feels easy.</p>
       </li>
       <li>
         <h3>Culture in the original</h3>
@@ -77,7 +91,7 @@
     <h2 class="tape">What it feels like</h2>
     <p>It feels like stage 2 again, but harder. The grammar differs from modern Japanese, and old texts use some kana in old ways.</p>
     <p>Some days you read only three lines. Those three lines still count.</p>
-    <p>I do not name a list. Two short ideas to start: <span class="jp" lang="ja">方丈記</span> and <span class="jp" lang="ja">枕草子</span>.</p>
+    <p>I do not give a full list. Two short texts to start with are <span class="jp" lang="ja">方丈記</span> and <span class="jp" lang="ja">枕草子</span>.</p>
     <p class="tease">Crawl if you must, but do not give up. You came this far, after all~ ( ¬‿¬)</p>
   </section>
 
@@ -104,7 +118,7 @@
 
   <section class="journal">
     <h2 class="tape">Why <span class="jp" lang="ja">古文</span> and <span class="jp" lang="ja">漢文</span> at all</h2>
-    <p>Two old languages hide inside modern Japanese. <span class="jp" lang="ja">古文</span> is old Japanese: the grammar of the <span class="jp" lang="ja">平安</span> court and the medieval diaries. <span class="jp" lang="ja">漢文</span> is classical Chinese read in Japanese word order. Modern Japanese is built on top of both, and it never removed them.</p>
+    <p>Two old languages hide inside modern Japanese. <span class="jp" lang="ja">古文</span> is classical Japanese: the grammar of the<span class="jp" lang="ja">平安</span> court and the medieval diaries. <span class="jp" lang="ja">漢文</span> is classical Chinese read in Japanese word order. Modern Japanese is built on top of both, and it never removed them.</p>
     <ul class="why">
       <li>
         <h3><span class="jp" lang="ja">古文</span> is still spoken</h3>
@@ -112,11 +126,11 @@
       </li>
       <li>
         <h3><span class="jp" lang="ja">漢文</span> built the vocabulary</h3>
-        <p>Most two-kanji words follow classical Chinese word order, not Japanese. <span class="jp" lang="ja">読書</span> is read-book, verb then object, which is Chinese. Once you read <span class="jp" lang="ja">漢文</span>, you can take a new word apart and guess what it means.</p>
+        <p>Many two-kanji words follow classical Chinese word order, not Japanese. <span class="jp" lang="ja">読書</span> is read-book, verb then object, which is Chinese. Once you read <span class="jp" lang="ja">漢文</span>, you can take a new word apart and guess what it means.</p>
       </li>
       <li>
         <h3>Together, they are the ceiling</h3>
-        <p>Nothing in modern Japanese is harder than this. When you have read an old text, there is no register left that can scare you. That is the real reason this stage exists.</p>
+        <p>Nothing in modern Japanese is harder than these two. When you have read an old text, no register is left that can scare you. That ceiling is the reason this stage exists.</p>
       </li>
     </ul>
   </section>
@@ -125,25 +139,25 @@
     <h2 class="tape">Where to find old texts</h2>
     <h3>True <span class="jp" lang="ja">古文</span></h3>
     <ul class="hearts">
-      <li><a href="https://www.aozora.gr.jp/cards/000196/card975.html"><span class="jp" lang="ja">方丈記</span> on Aozora Bunko</a>: a hermit's hut and a burning city, in about ten pages. The classic first <span class="jp" lang="ja">古文</span> text. Aozora has the original, and a modern translation as a separate card.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E6%9E%95%E8%8D%89%E5%AD%90"><span class="jp" lang="ja">枕草子</span></a>: lists of things that are charming, things that are annoying, and the first line that every Japanese child knows. Read one list a day.</li>
+      <li><a href="https://www.aozora.gr.jp/cards/000196/card975.html"><span class="jp" lang="ja">方丈記</span> on Aozora Bunko</a> tells of a hermit's hut and a burning city in about ten pages. It is the classic first <span class="jp" lang="ja">古文</span> text. Aozora has the original, and a modern translation as a separate card.</li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E6%9E%95%E8%8D%89%E5%AD%90"><span class="jp" lang="ja">枕草子</span></a> holds lists of things that are charming and things that are annoying, and it has the first line that every Japanese child knows. Read one list a day.</li>
     </ul>
     <h3>Old, in a different way: the 巫研 wiki</h3>
-    <p><a href="https://docs.miko.org/">docs.miko.org</a> collects out-of-copyright texts on folklore, shrines, and literature. Its authors, such as <span class="jp" lang="ja">折口信夫</span> and <span class="jp" lang="ja">中山太郎</span>, wrote in the <span class="jp" lang="ja">明治</span> and <span class="jp" lang="ja">大正</span> eras. That is not <span class="jp" lang="ja">古文</span>, but it is old prose, with old kanji, old kana spelling, and sentences that run for half a page. It sits between the modern novel and the true classics, and the topics are strange and wonderful. Dive in.</p>
+    <p><a href="https://docs.miko.org/">docs.miko.org</a> collects out-of-copyright texts on folklore, shrines, and literature. Its authors, such as <span class="jp" lang="ja">折口信夫</span> and <span class="jp" lang="ja">中山太郎</span>, wrote in the <span class="jp" lang="ja">大正</span> and <span class="jp" lang="ja">昭和</span> eras. Their prose is not <span class="jp" lang="ja">古文</span>, but it is old prose, with old kanji, old kana spelling, and sentences that run for half a page. It sits between the modern novel and the true classics, and the topics are strange and wonderful. Dive in.</p>
     <ul class="hearts">
       <li>Start with <a href="https://docs.miko.org/index.php?title=%E6%97%A5%E6%9C%AC%E5%B7%AB%E5%A5%B3%E5%8F%B2"><span class="jp" lang="ja">日本巫女史</span></a>, a history of shrine maidens. Read a chapter that sounds odd. Then read why it is not odd.</li>
       <li>Browse the author categories. Each author is a different kind of difficult.</li>
     </ul>
     <h3>The order that works</h3>
-    <p><span class="jp" lang="ja">明治</span> prose from the wiki first. Then <span class="jp" lang="ja">方丈記</span>. Then <span class="jp" lang="ja">枕草子</span>. Then whatever you fall in love with. Keep the <span class="jp" lang="ja">漢文</span> stories from stage 5 going beside all of it.</p>
+    <p>Read prose from the wiki first. Then read <span class="jp" lang="ja">方丈記</span>. Next read <span class="jp" lang="ja">枕草子</span>. After that, read whatever you fall in love with. Keep the <span class="jp" lang="ja">漢文</span> stories from stage 5 going beside all of it.</p>
     <p class="tease">A wiki about shrine maidens as your bridge to the classics. I have taste~ (｡•̀ᴗ-)✧</p>
   </section>
 
-  <p class="step"><strong>The step:</strong> Read really old texts, at any speed. Crawl if you must, but do not give up.</p>
+  <p class="step"><strong>The step:</strong> Read old texts at any speed. Crawl if you must. Do not give up.</p>
 
   <div class="go">
     <ul class="hearts">
-      <li>You read one whole short classical work in the original, with a modern text beside it, and you finished it.</li>
+      <li>You read one whole short classical work in the original, with a modern translation beside it, and you finished it.</li>
       <li>You can read a <span class="jp" lang="ja">書き下し文</span> of a <span class="jp" lang="ja">漢文</span> passage and follow it without the translation.</li>
       <li>A modern newspaper feels like a picture book.</li>
     </ul>
@@ -161,7 +175,7 @@
     <ul class="hearts">
       <li><a href="https://www.weblio.jp/">Weblio</a> has a classical Japanese dictionary. Yomitan can load one too.</li>
       <li><a href="https://imabi.org/">Imabi</a> has a full classical Japanese section. Look up one form at a time.</li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E6%BC%A2%E6%96%87%E8%A8%93%E8%AA%AD">Japanese Wikipedia: <span class="jp" lang="ja">漢文訓読</span></a> for the reading marks.</li>
+      <li>Use <a href="https://ja.wikipedia.org/wiki/%E6%BC%A2%E6%96%87%E8%A8%93%E8%AA%AD">Japanese Wikipedia: <span class="jp" lang="ja">漢文訓読</span></a> for the reading marks.</li>
       <li>Everything else is on the <a href="../tools.html">Tools</a> page.</li>
     </ul>
   </section>
