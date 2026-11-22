@@ -17,10 +17,11 @@ English | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 This site is a guide for complete beginners in Japanese. It has eight stages. Each stage page explains why the stage works, more than what to do.
 
 - **Overview page:** a road of eight hearts, one for each stage.
-- **Stage pages:** each page covers the idea, why it works, and what it feels like. It also covers signs of progress, common mistakes, the step, and when to move on. The last part has links and tools. Stages 2 to 7 add a deep-dive section before the step.
+- **Stage pages:** each page covers the idea, why it works, and what it feels like. It also covers signs of progress, common mistakes, the step, and when to move on. The last part has links and tools. Stages 2 to 7 add a deep-dive section before the step. A row of eight dots at the top links to every stage, and the pager links to the previous and next stage.
 - **Tools page:** every dictionary, popup reader, flashcard app, free text, and place to talk, sorted by what it does. It also has one-time setup steps for Yomitan, Jitendex, Anki, and chibipop.
 - **FAQ page:** the questions beginners ask, answered once.
-- **Theme picker:** the Theme menu in the top bar offers six themes: light, dark, matcha, ramune, yuzu, and midnight. Without JavaScript, the menu stays hidden and the site follows your device.
+- **Footer:** every page ends with links to Home, Tools, and FAQ.
+- **Theme picker:** the round button at the right end of the top bar opens the theme menu. It offers six themes: light, dark, matcha, ramune, yuzu, and midnight. The button shows the accent color of the active theme. Without JavaScript, the button stays hidden and the site follows your device.
 
 You read the site in a browser. It uses plain HTML and CSS, one small script for the theme picker, and no build step.
 
@@ -65,7 +66,7 @@ Fonts come from Google Fonts. Pages fall back to system fonts when the load fail
 
 | Setting | Where | Default |
 |---|---|---|
-| Theme | The Theme menu in the top bar. The browser stores the choice in `localStorage`. | Follows the system light or dark setting |
+| Theme | The round theme button in the top bar. The browser stores the choice in `localStorage`. | Follows the system light or dark setting |
 | Reduced motion | Your system setting | Animations stop |
 | Pages source | Repository settings | Branch `main`, path `/` |
 | Jekyll | `.nojekyll` | Off |

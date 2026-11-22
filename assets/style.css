@@ -222,18 +222,34 @@ code {
   border: 0;
 }
 
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; background: var(--card); padding: 8px 12px; z-index: 9; }
+/* Skip link: parked above the page, it drops into view at the top left on focus */
+.skip {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 20;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--pink-deep);
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 12px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
 
-/* Top bar: brand on the left, the Theme and Stages menus on the right */
+/* Top bar: brand on the left, the round theme button on the right */
 
 .topbar {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 12px;
+  gap: 12px;
   max-width: 920px;
   margin: 0 auto;
   padding: 16px;
@@ -245,44 +261,43 @@ code {
   text-decoration: none;
   font-size: 1.1rem;
   line-height: 1.4;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .topbar__brand::before { content: "♡ "; color: var(--pink); }
 
-.topbar__tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* On a narrow screen the brand drops " to Japanese" so it stays on one line.
+   The words stay in the page for screen readers. */
+@media (max-width: 400px) {
+  .topbar__brand-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 
-.topbar__menu summary,
+/* The summary is the button: one round swatch in the accent of the active theme.
+   It has no text. The summary carries aria-label="Theme" for screen readers. */
 .topbar__theme summary {
-  display: inline-flex;
-  align-items: center;
-  gap: .5em;
-  min-height: 40px;
-  padding: 6px 16px;
+  display: block;
+  width: 40px;
+  height: 40px;
   list-style: none;
   cursor: pointer;
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  font-weight: 500;
+  background: var(--accent);
+  border: 2px solid var(--pink-deep);
+  border-radius: 50%;
   user-select: none;
 }
-.topbar__menu summary::-webkit-details-marker,
 .topbar__theme summary::-webkit-details-marker { display: none; }
-
-.topbar__menu summary { background: var(--accent); color: var(--on-accent); }
-.topbar__theme summary { background: var(--card); color: var(--ink); border-color: var(--line); }
-.topbar__menu[open] summary { box-shadow: 0 0 0 3px var(--pink-soft); }
-.topbar__theme[open] summary { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
-
-/* The dot shows the colors of the theme that is active now */
-.theme-dot {
-  width: 1.1em;
-  height: 1.1em;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent) 50%, var(--pink-soft) 50%);
-  box-shadow: inset 0 0 0 2px var(--pink-deep);
-}
+/* Open state: a gap in the page color, then a ring in the text color. Both read in every theme. */
+.topbar__theme[open] summary { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
 
 /* Without the script the picker has nothing to do, so it stays hidden */
-.topbar__theme { display: none; }
+.topbar__theme { display: none; flex: none; margin-left: auto; }
 .theme-ready .topbar__theme { display: block; }
 
 .topbar__panel {
@@ -299,50 +314,6 @@ code {
   border-radius: 20px;
   box-shadow: var(--shadow);
   transform-origin: top right;
-}
-
-.topbar__menu ol { margin: 0; padding: 0; list-style: none; counter-reset: stage; }
-.topbar__menu li { counter-increment: stage; }
-.topbar__menu li a {
-  display: flex;
-  gap: .7em;
-  align-items: flex-start;
-  padding: 6px 10px;
-  border-radius: 14px;
-  color: var(--ink);
-  text-decoration: none;
-  line-height: 1.45;
-  transition: background-color .15s ease;
-}
-.topbar__menu li a::before {
-  content: counter(stage);
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.7em;
-  height: 1.7em;
-  margin-top: .05em;
-  border-radius: 50%;
-  background: var(--pink-soft);
-  color: var(--pink-deep);
-  font-size: .82em;
-  font-weight: 500;
-}
-.topbar__menu li a:hover { background: var(--pink-soft); }
-
-.topbar__menu .topbar__extra {
-  display: flex;
-  gap: 8px;
-  margin: 8px 0 0;
-  padding-top: 10px;
-  border-top: 2px dashed var(--line);
-  font-weight: 500;
-}
-.topbar__menu .topbar__extra a {
-  padding: 2px 16px;
-  border-radius: 999px;
-  background: var(--pink-soft);
-  text-decoration: none;
 }
 
 .theme-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -500,8 +471,10 @@ h1, h2, h3 {
   padding: 24px 0 8px;
 }
 
+/* Row 1 of the head holds the stage dots. The badge, text, and sticker sit below it. */
 .badge {
-  grid-row: span 3;
+  grid-column: 1;
+  grid-row: 2 / span 3;
   width: 110px;
   height: 100px;
   color: var(--accent);
@@ -512,9 +485,34 @@ h1, h2, h3 {
 .page-head__kicker { margin: 0; color: var(--muted); font-weight: 500; }
 .page-head__sub { margin: 0; color: var(--pink-deep); font-weight: 500; font-size: 1.05rem; }
 
+/* Stage dots: one 32px tap target per stage, one line even at 320px (8 x 32 + 7 x 4 = 284px).
+   Each dot is outlined in --pink-deep so it shows in every theme. The current dot is bigger and filled. */
+.stage-dots { grid-column: 1 / -1; grid-row: 1; }
+.stage-dots ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.stage-dots a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.stage-dots a::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--card);
+  border: 2px solid var(--pink-deep);
+  border-radius: 50%;
+}
+.stage-dots a[aria-current="page"]::before {
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--pink-deep);
+}
+
 .sticker {
   grid-column: 3;
-  grid-row: 1 / span 3;
+  grid-row: 2 / span 3;
   width: 220px;
   color: var(--ink);
   transform: rotate(4deg);
@@ -658,8 +656,7 @@ h1, h2, h3 {
   margin-top: 44px;
 }
 .pager a {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   min-height: 48px;
   padding: 10px 22px;
   border-radius: 999px;
@@ -674,7 +671,7 @@ h1, h2, h3 {
 
 @media (max-width: 560px) {
   .pager { flex-direction: column; }
-  .pager a { justify-content: center; text-align: center; }
+  .pager a { text-align: center; }
   .pager .pager__prev, .pager .pager__next { margin: 0; }
 }
 
@@ -686,6 +683,22 @@ footer {
   color: var(--muted);
   font-size: .9rem;
 }
+
+/* Footer links: quiet, centered, each link a 44px tap target. They wrap if the screen is tiny. */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.footer-links a:hover { color: var(--pink-deep); }
 
 @media (max-width: 640px) {
   .page-head { grid-template-columns: auto minmax(0, 1fr); }
@@ -712,10 +725,17 @@ footer {
 
 .note a { font-weight: 500; }
 
-/* Hero pills to Tools and FAQ */
-.hero__links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; }
+/* Hero pills to Tools and FAQ: two equal columns, so both pills have one size */
+.hero__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9rem));
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 0;
+}
 .pill {
   padding: 8px 22px;
+  text-align: center;
   border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--accent);
@@ -834,15 +854,12 @@ footer {
   .hero h1 .heart { animation: beat 2.8s ease-in-out 1.2s infinite; }
 
   /* Answers to a click or hover */
-  .topbar__menu[open] .topbar__panel,
   .topbar__theme[open] .topbar__panel { animation: drop .2s ease-out; }
   .faq details[open] > :not(summary) { animation: rise .3s ease backwards; }
   .theme-panel button[aria-pressed="true"]::after { animation: pop .35s ease backwards; }
-  .topbar__menu summary,
   .topbar__theme summary,
   .pill,
   .pager a { transition: translate .18s ease, box-shadow .18s ease, background-color .18s ease; }
-  .topbar__menu summary:hover,
   .topbar__theme summary:hover,
   .pill:hover,
   .pager a:hover,
@@ -863,6 +880,9 @@ footer {
   .why li:hover { translate: 0 -3px; border-color: var(--pink); }
 
   .hearts li:hover::before { animation: wiggle .45s ease; }
+
+  .stage-dots a::before { transition: scale .18s cubic-bezier(.34, 1.56, .64, 1); }
+  .stage-dots a:hover::before { scale: 1.3; }
 
   .sticker { transition: rotate .4s cubic-bezier(.34, 1.56, .64, 1); }
   .sticker:hover { rotate: -6deg; }
@@ -897,5 +917,26 @@ footer {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* More contrast, asked for in the system settings. It works on tokens in every theme:
+   quiet text takes the ink color, borders take ink, and focus rings get thicker. */
+@media (prefers-contrast: more) {
+  /* Equal specificity to the theme blocks above, and later, so it wins in every theme */
+  :root:not([data-theme]), :root[data-theme] {
+    --muted: var(--ink);
+    --pink: var(--pink-deep);
+  }
+
+  .stop__card, .why li, .faq details, .theme-panel button, .topbar__panel, .pager a, .pill--soft { border-color: var(--ink); }
+  .journal { box-shadow: var(--shadow), 0 0 0 2px var(--ink); }
+  .stage-dots a::before { border-color: var(--ink); }
+  .stage-dots a[aria-current="page"]::before { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+  .skip { border-color: var(--ink); }
+
+  :where(a, button, summary):focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 4px;
   }
 }

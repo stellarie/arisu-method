@@ -16,10 +16,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <!-- nav:start -->
 <nav class="topbar" aria-label="Site">
-  <a class="topbar__brand" href="../index.html">Arisu's Guide to Japanese</a>
-  <div class="topbar__tools">
-  <details class="topbar__theme" name="topbar-menu">
-    <summary><span class="theme-dot" aria-hidden="true"></span>Theme</summary>
+  <a class="topbar__brand" href="../index.html">Arisu's Guide <span class="topbar__brand-more">to Japanese</span></a>
+  <details class="topbar__theme">
+    <summary aria-label="Theme" title="Theme"></summary>
     <div class="topbar__panel theme-panel" role="group" aria-label="Theme">
       <button type="button" data-theme-pick="light" aria-pressed="false"><span class="swatch" data-theme="light" aria-hidden="true"></span>Light</button>
       <button type="button" data-theme-pick="dark" aria-pressed="false"><span class="swatch" data-theme="dark" aria-hidden="true"></span>Dark</button>
@@ -30,27 +29,22 @@
       <button type="button" class="theme-auto" data-theme-pick="auto" aria-pressed="false"><span class="swatch swatch--auto" aria-hidden="true"></span>Match my device</button>
     </div>
   </details>
-  <details class="topbar__menu" name="topbar-menu">
-    <summary>Stages</summary>
-    <div class="topbar__panel">
-    <ol>
-      <li><a href="../stages/01-kana-tae-kim.html">Baby steps</a></li>
-      <li><a href="../stages/02-wagahai.html">Dive deep, dive hard</a></li>
-      <li><a href="../stages/03-shuu-ni-ichido.html">Modern input and output</a></li>
-      <li><a href="../stages/04-yoji.html">Compressing your thoughts in four characters</a></li>
-      <li><a href="../stages/05-hannya-gishi.html">A primer on old text</a></li>
-      <li><a href="../stages/06-wikipedia.html">Trivia and more</a></li>
-      <li><a href="../stages/07-old-texts.html">Even more old text</a></li>
-      <li><a href="../stages/08-chinese.html">Congratulations, you can now start Chinese</a></li>
-    </ol>
-    <p class="topbar__extra"><a href="../tools.html">Tools</a><a href="../faq.html">FAQ</a></p>
-    </div>
-  </details>
-  </div>
 </nav>
 <!-- nav:end -->
 <main id="main">
   <header class="page-head">
+    <nav class="stage-dots" aria-label="All stages">
+      <ol>
+        <li><a href="01-kana-tae-kim.html" title="Stage 1: Baby steps"><span class="visually-hidden">Stage 1: Baby steps</span></a></li>
+        <li><a href="02-wagahai.html" title="Stage 2: Dive deep, dive hard"><span class="visually-hidden">Stage 2: Dive deep, dive hard</span></a></li>
+        <li><a href="03-shuu-ni-ichido.html" title="Stage 3: Modern input and output"><span class="visually-hidden">Stage 3: Modern input and output</span></a></li>
+        <li><a href="04-yoji.html" title="Stage 4: Compressing your thoughts in four characters"><span class="visually-hidden">Stage 4: Compressing your thoughts in four characters</span></a></li>
+        <li><a href="05-hannya-gishi.html" title="Stage 5: A primer on old text"><span class="visually-hidden">Stage 5: A primer on old text</span></a></li>
+        <li><a href="06-wikipedia.html" title="Stage 6: Trivia and more" aria-current="page"><span class="visually-hidden">Stage 6: Trivia and more</span></a></li>
+        <li><a href="07-old-texts.html" title="Stage 7: Even more old text"><span class="visually-hidden">Stage 7: Even more old text</span></a></li>
+        <li><a href="08-chinese.html" title="Stage 8: Congratulations, you can now start Chinese"><span class="visually-hidden">Stage 8: Congratulations, you can now start Chinese</span></a></li>
+      </ol>
+    </nav>
     <svg class="badge" viewBox="0 0 64 58" role="img"><title>Stage 6 of 8</title><path fill="currentColor" d="M32 55C10 39 2 27 8 14 14 3 28 4 32 16 36 4 50 3 56 14 62 27 54 39 32 55Z"/><text x="32" y="37" text-anchor="middle">6</text></svg>
     <p class="page-head__kicker">Stage 6 of 8 · follow your curiosity</p>
     <h1>Trivia and more</h1>
@@ -151,13 +145,18 @@
     </ul>
   </section>
 
-  <nav class="pager" aria-label="Stages">
-    <a class="pager__prev" rel="prev" href="05-hannya-gishi.html">♡ A primer on old text</a>
-    <a class="pager__next" rel="next" href="07-old-texts.html">Even more old text ♡</a>
+  <nav class="pager" aria-label="Previous and next stage">
+    <a class="pager__prev" rel="prev" href="05-hannya-gishi.html"><span aria-hidden="true">♡</span> 5 · A primer on old text</a>
+    <a class="pager__next" rel="next" href="07-old-texts.html">7 · Even more old text <span aria-hidden="true">♡</span></a>
   </nav>
 </main>
 <!-- footer:start -->
 <footer>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../tools.html">Tools</a>
+    <a href="../faq.html">FAQ</a>
+  </nav>
   <p>Made with ♡</p>
 </footer>
 <!-- footer:end -->

@@ -90,7 +90,7 @@
       }
     });
 
-    // A click outside the menus closes them.
+    // A click outside the theme menu closes it.
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".topbar details")) {
         closeMenus();
